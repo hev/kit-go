@@ -55,3 +55,15 @@ Peer agents can be null and roles can be absent. Check pointers in Go
 and use optional chaining in TypeScript. CLI targets include pane IDs
 such as `%21` and `lab/%21`. Steering notes travel via stdin, including
 literal `-` and text beginning with flags.
+
+## Development and releases
+
+Run `go test ./...` and `GOOS=windows go vet ./...` with Go 1.26+ on
+Linux. The contract test installs the pinned CLI into a temporary directory
+and uses a fresh home. Update the CLI version in client_test.go alongside
+the Kit module when changing compatibility.
+
+Protect main and v1.* tags and require reviewers on the release environment.
+After CI, an authorized maintainer tags the reviewed main commit v1.X.Y.
+That tag makes the module available to Go consumers. Manually run Release
+on the protected tag to rerun CI and create the GitHub release.
